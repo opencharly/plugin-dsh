@@ -36,8 +36,6 @@ import (
 	"github.com/opencharly/spec/spec"
 )
 
-const calver = "2026.226.1600"
-
 //go:embed schema/*.cue
 var schemaFS embed.FS
 
@@ -68,7 +66,7 @@ func (dshMeta) Describe(context.Context, *pb.Empty) (*pb.Capabilities, error) {
 	if err != nil {
 		return nil, err
 	}
-	return sdk.BuildCapabilities(calver,
+	return sdk.BuildCapabilities(sdk.Version(),
 		[]sdk.ProvidedCapability{
 			{Class: "command", Word: "dsh", CommandModel: model},
 			{Class: "verb", Word: "dsh", InputDef: "#DshInput", Primary: "method"},
@@ -252,5 +250,5 @@ func runCommand(args []string) error {
 // to Describe (no panic): BuildCLIModel fails only on a malformed grammar, and
 // that must degrade the plugin's registration, never the host.
 func commandModel() (*spec.CLIModel, error) {
-	return sdk.BuildCLIModel(&DshCmd{}, "dsh", calver, "dsh")
+	return sdk.BuildCLIModel(&DshCmd{}, "dsh", sdk.Version(), "dsh")
 }
