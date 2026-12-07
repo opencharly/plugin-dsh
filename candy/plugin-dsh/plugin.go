@@ -36,7 +36,6 @@ import (
 	"github.com/opencharly/spec/spec"
 )
 
-
 //go:embed schema/*.cue
 var schemaFS embed.FS
 
